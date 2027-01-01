@@ -120,7 +120,9 @@ bool rgb_matrix_indicators_user(void) {
   if (rawhid_state.rgb_control) {
       return false;
   }
-  if (!keyboard_config.disable_layer_led) { 
+ if (keyboard_config.disable_layer_led) { return false; }
+  
+  // Set base layer colors first
     switch (biton32(layer_state)) {
       case 0:
         set_layer_color(0);
@@ -141,12 +143,7 @@ bool rgb_matrix_indicators_user(void) {
         set_layer_color(5);
         break;
      default:
-        if (rgb_matrix_get_flags() == LED_FLAG_NONE) {
-          rgb_matrix_set_color_all(0, 0, 0);
-        }
-    }
-  } else {
-    if (rgb_matrix_get_flags() == LED_FLAG_NONE) {
+    if (rgb_matrix_get_flags() == LED_FLAG_NONE)
       rgb_matrix_set_color_all(0, 0, 0);
     break;
   }
